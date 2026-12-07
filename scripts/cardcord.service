@@ -1,0 +1,19 @@
+# Example user service for Linux. Edit paths if you installed elsewhere.
+# Created by Ryuto. Demo is the default; review docs/REMOTE.md before live mode.
+[Unit]
+Description=CardCord private bridge
+After=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/CardCord
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/CardCord/.venv/bin/python -m cardcord --data-dir %h/.local/share/cardcord serve --mode demo
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- CardCord - Created by Ryuto. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RYUTO CardCord</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js">
+</script>
+</head>
+<body>
+<section id="login">
+<h1>RYUTO <span>CardCord</span>
+</h1>
+<p>Alpha 0.6 · terminal de mensagens</p>
+<form id="auth">
+<label for="key">Código do terminal (6 dígitos)</label>
+<input id="key" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" placeholder="000000">
+<label class="remember">
+<input id="remember" type="checkbox" checked> Lembrar este dispositivo</label>
+<button id="pairButton">Conectar</button>
+<p id="loginError" role="alert">
+</p>
+</form>
+</section>
+<main id="app" hidden>
+<header>
+<button id="menu" title="Conversas" aria-label="Conversas">☰</button>
+<div class="brand">&gt; CardCord <small>0.6</small>
+</div>
+<span id="mode">
+</span>
+<button id="refresh" title="Atualizar">↻</button>
+<button id="logout" title="Desconectar">Sair</button>
+</header>
+<div class="layout">
+<aside id="side">
+<h2>Amigos / conversas</h2>
+<div id="links">
+</div>
+<p class="hint">ALT+↑ anteriores · ALT+↓ recentes · / escrever. Lista acompanha o Discord aberto no PC.</p>
+</aside>
+<section class="chat">
+<div class="chathead">
+<h2 id="title">Conversa</h2>
+<button id="old">↑ Mais antigas</button>
+<button id="bottom" title="Últimas mensagens">↓</button>
+</div>
+<div id="history" tabindex="0" aria-label="Histórico de mensagens">
+<div id="messages">
+</div>
+</div>
+<div id="status" role="status">
+</div>
+<form id="composer">
+<input id="draft" autocomplete="off" maxlength="1800" placeholder="Digite uma mensagem…" aria-label="Mensagem">
+<button id="send">Enviar</button>
+</form>
+</section>
+</div>
+</main>
+<dialog id="viewer">
+<div>
+<strong id="imageName">Imagem</strong>
+<button id="closeImage">Fechar ×</button>
+</div>
+<p id="imageStatus">
+</p>
+<img id="image" alt="Anexo da conversa">
+</dialog>
+</body>
+</html>
